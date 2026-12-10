@@ -22,7 +22,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "customers")
+@Table(name = "customers", schema = "customer_schema")
 @Getter
 @Setter
 @NoArgsConstructor

@@ -23,7 +23,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "wallet_transactions")
+@Table(name = "wallet_transactions", schema = "customer_schema")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -56,8 +56,8 @@ public class WalletTransaction {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
     
-    @Column(name = "order_id")
-    private Long orderId;
+//    @Column(name = "order_id")
+//    private Long orderId;
 
     
     @Column(name = "balance_after",nullable = false, precision = 12, scale = 2)
