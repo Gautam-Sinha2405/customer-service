@@ -36,6 +36,7 @@ public interface CustomerMapper {
 	    @Mapping(target = "createdAt", ignore = true)
 	    @Mapping(target = "updatedAt", ignore = true)
 	    @Mapping(target = "version", ignore = true)
+	    @Mapping(target = "status", ignore = true)
 	    void updateEntity(
 	            UpdateCustomerRequestDto requestDto,
 	            @MappingTarget Customer customer

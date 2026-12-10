@@ -9,18 +9,14 @@ import com.training.demo.entity.WalletTransaction;
 import com.training.demo.entity.WalletTransactionType;
 
 public interface WalletTransactionRepository extends JpaRepository<WalletTransaction, Long>{
-	
+	// Find a transaction using customer ID, reference ID and transaction type
+    Optional<WalletTransaction> findByCustomer_IdAndReferenceIdAndTransactionType(
+            Long customerId,
+            String referenceId,
+            WalletTransactionType transactionType);
 
-    Optional<WalletTransaction> findByReferenceIdAndTransactionType(String referenceId,WalletTransactionType transactionType);
-	
-	//Optional<WalletTransaction> findByOrderIdAndType(Long orderId, WalletTransactionType type);
-    
-    Optional<WalletTransaction> findByOrderIdAndTransactionType(
-            Long orderId,
-            WalletTransactionType transactionType
-    );
-	
-	List<WalletTransaction> findByCustomer_IdOrderByCreatedAtDesc(Long customerId);
+    // Fetch all customer transactions, newest first
+    List<WalletTransaction> findByCustomer_IdOrderByCreatedAtDesc( Long customerId);
 	
 	
 

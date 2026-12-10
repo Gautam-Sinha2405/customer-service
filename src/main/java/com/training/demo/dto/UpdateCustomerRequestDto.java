@@ -27,6 +27,5 @@ public class UpdateCustomerRequestDto {
 	    )
 	    private String phoneNumber;
 
-	    private CustomerStatus status;
 
 }
