@@ -12,5 +12,7 @@ public interface WalletTransactionMapper {
     @Mapping(source = "id", target = "transactionId")
     @Mapping(source = "customer.id", target = "customerId")
     @Mapping(source = "transactionType", target = "type")
-    WalletTransactionResponseDto toResponseDto( WalletTransaction walletTransaction);
+    @Mapping(target = "orderId", ignore = true)
+    WalletTransactionResponseDto toResponseDto(
+            WalletTransaction walletTransaction);
 }
