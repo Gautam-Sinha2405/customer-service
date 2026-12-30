@@ -23,6 +23,8 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 
+
+
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -51,6 +53,22 @@ public class GlobalExceptionHandler {
 	                null
 	        );
 	    }
+		@ExceptionHandler(CustomerInactiveException.class)
+		public ResponseEntity<ApiError> handleCustomerInactive(
+		         CustomerInactiveException ex,
+		         HttpServletRequest request) {
+	
+		     log.warn("Inactive customer operation rejected: {}",
+		             ex.getMessage());
+	
+		     return build(
+		             HttpStatus.FORBIDDEN,
+		             "CUSTOMER_INACTIVE",
+		             ex.getMessage(),
+		             request,
+		             null
+		     );
+		 }
 
 	    @ExceptionHandler(MethodArgumentNotValidException.class)
 	    public ResponseEntity<ApiError> handleBodyValidation(
@@ -201,6 +219,21 @@ public class GlobalExceptionHandler {
 	                null
 	        );
 	    }
+	    @ExceptionHandler(InsufficientWalletBalanceException.class)
+	    public ResponseEntity<ApiError> handleInsufficientWalletBalance(
+	            InsufficientWalletBalanceException ex,
+	            HttpServletRequest request) {
+
+	        log.warn("Wallet debit rejected: {}", ex.getMessage());
+
+	        return build(
+	                HttpStatus.CONFLICT,
+	                "INSUFFICIENT_WALLET_BALANCE",
+	                ex.getMessage(),
+	                request,
+	                null
+	        );
+	    }
 
 	    @ExceptionHandler({
 	            OptimisticLockingFailureException.class,
@@ -234,7 +267,63 @@ public class GlobalExceptionHandler {
 	                request,
 	                null
 	        );
+	        
 	    }
+		@ExceptionHandler(OriginalDebitNotFoundException.class)
+		public ResponseEntity<ApiError> handleOriginalDebitNotFound(
+		        OriginalDebitNotFoundException ex,
+		        HttpServletRequest request) {
+		
+		    log.warn("Original debit not found: {}", ex.getMessage());
+		
+		    return build(
+		            HttpStatus.NOT_FOUND,
+		            "ORIGINAL_DEBIT_NOT_FOUND",
+		            ex.getMessage(),
+		            request,
+		            null
+		    );
+		}
+		
+		@ExceptionHandler(DuplicateRefundException.class)
+		public ResponseEntity<ApiError> handleDuplicateRefund(
+		        DuplicateRefundException ex,
+		        HttpServletRequest request) {
+		
+		    log.warn("Duplicate refund rejected: {}", ex.getMessage());
+		
+		    return build(
+		            HttpStatus.CONFLICT,
+		            "DUPLICATE_REFUND",
+		            ex.getMessage(),
+		            request,
+		            null
+		    );
+		}
+		
+		@ExceptionHandler(RefundAmountMismatchException.class)
+		public ResponseEntity<ApiError> handleRefundAmountMismatch(
+		        RefundAmountMismatchException ex,
+		        HttpServletRequest request) {
+		
+		    log.warn("Refund amount mismatch: {}", ex.getMessage());
+		
+		    return build(
+		            HttpStatus.BAD_REQUEST,
+		            "REFUND_AMOUNT_MISMATCH",
+		            ex.getMessage(),
+		            request,
+		            null
+		    );
+}
+
+	        
+	        
+	        
+	        
+	        
+	        
+	    
 
 	    private ResponseEntity<ApiError> build(
 	            ErrorCode code,

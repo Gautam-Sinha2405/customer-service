@@ -2,6 +2,7 @@ package com.training.demo.service.impl;
 
 import org.springframework.stereotype.Service;
 
+
 import com.training.demo.dto.CustomerRequestDto;
 import com.training.demo.dto.CustomerResponseDto;
 import com.training.demo.dto.UpdateCustomerRequestDto;
@@ -106,5 +107,20 @@ public class CustomerServiceImpl implements CustomerService {
 		                        new IllegalArgumentException(
 		                                "Customer not found with ID: " + customerId));
 		    }
+		    
+		    @Override
+		    @Transactional
+		    public void deleteCustomer(Long customerId) {
 
+		        Customer customer = customerRepository.findById(customerId)
+		                .orElseThrow(() ->
+		                        new IllegalArgumentException(
+		                                "Customer not found with ID: " + customerId));
+
+		        customer.setStatus(CustomerStatus.INACTIVE);
+
+		        customerRepository.save(customer);
+
+		        log.info("Customer deactivated successfully with ID: {}", customerId);
+		    }
 }

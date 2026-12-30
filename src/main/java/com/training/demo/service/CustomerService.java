@@ -15,4 +15,6 @@ public interface CustomerService {
 
     CustomerResponseDto updateCustomerStatus( Long customerId, CustomerStatus status);
     
+    void deleteCustomer(Long customerId);
+    
 }
