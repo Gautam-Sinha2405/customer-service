@@ -1,6 +1,8 @@
 package com.training.demo.service.impl;
 
 import java.util.List;
+import com.training.demo.exception.CustomerInactiveException;
+import com.training.demo.exception.InsufficientWalletBalanceException;
 
 import org.springframework.stereotype.Service;
 
@@ -41,9 +43,12 @@ public class WalletTransactionServiceImpl  implements WalletTransactionService  
 	             .orElseThrow(() ->
 	                     new RuntimeException("Customer not found: " + customerId));
 
+	     // Check customer status
 	     if (!customer.isActive()) {
-	         throw new RuntimeException("Customer is not active");
-	     }
+	    	    throw new CustomerInactiveException(
+	    	        "Inactive customer cannot perform wallet top-up"
+	    	    );
+	    	}
 
 	     BigDecimal amount = requestDto.getAmount();
 
@@ -78,9 +83,12 @@ public class WalletTransactionServiceImpl  implements WalletTransactionService  
 		            .orElseThrow(() ->
 		                    new RuntimeException("Customer not found: " + customerId));
 		
+		    
 		    // Step 2: Check customer status
 		    if (!customer.isActive()) {
-		        throw new RuntimeException("Customer is not active");
+		        throw new CustomerInactiveException(
+		            "Inactive customer cannot perform wallet debit"
+		        );
 		    }
 		
 		    // Step 3: Get amount and reference ID
@@ -98,9 +106,14 @@ public class WalletTransactionServiceImpl  implements WalletTransactionService  
 		                "Wallet debit already processed for reference: " + referenceId);
 		    }
 		
-		    // Step 5: Check sufficient wallet balance
+		 // Step 5: Check sufficient wallet balance
 		    if (customer.getWalletBalance().compareTo(amount) < 0) {
-		        throw new RuntimeException("Insufficient wallet balance");
+		        throw new InsufficientWalletBalanceException(
+		                "Insufficient wallet balance. Available balance: "
+		                + customer.getWalletBalance()
+		                + ", required amount: "
+		                + amount
+		        );
 		    }
 		
 		    // Step 6: Deduct amount from wallet
@@ -139,10 +152,10 @@ public class WalletTransactionServiceImpl  implements WalletTransactionService  
 		            .orElseThrow(() ->
 		                    new RuntimeException("Customer not found: " + customerId));
 		
-		    // Step 2: Check customer status
-		    if (!customer.isActive()) {
-		        throw new RuntimeException("Customer is not active");
-		    }
+//		    // Step 2: Check customer status
+//		    if (!customer.isActive()) {
+//		        throw new RuntimeException("Customer is not active");
+//		    }
 		
 		    // Step 3: Get refund amount and reference ID
 		    BigDecimal amount = requestDto.getAmount();

@@ -1,8 +1,10 @@
 package com.training.demo.controller;
 
+
 import java.net.URI;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -70,6 +72,16 @@ public class CustomerController {
 	        CustomerResponseDto response =customerService.updateCustomerStatus(customerId, status);
 
 	        return ResponseEntity.ok(response);
+	    }
+	    
+	    // Delete customer by ID
+	    @DeleteMapping("/{customerId}")
+	    public ResponseEntity<Void> deleteCustomer(
+	            @PathVariable @Positive Long customerId) {
+
+	        customerService.deleteCustomer(customerId);
+
+	        return ResponseEntity.noContent().build();
 	    }
 
 }

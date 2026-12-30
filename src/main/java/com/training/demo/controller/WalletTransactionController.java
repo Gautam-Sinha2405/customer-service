@@ -2,6 +2,7 @@ package com.training.demo.controller;
 
 import java.util.List;
 
+import jakarta.validation.constraints.Positive;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,14 +29,14 @@ public class WalletTransactionController {
 
     // 1. Wallet top-up API
     @PostMapping("/top-up")
-    public ResponseEntity<WalletTransactionResponseDto> topUp( @PathVariable Long customerId,@Valid @RequestBody WalletTopUpRequestDto requestDto) {
+    public ResponseEntity<WalletTransactionResponseDto> topUp( @PathVariable @Positive Long customerId,@Valid @RequestBody WalletTopUpRequestDto requestDto) {
 
         return ResponseEntity.ok( walletTransactionService.topUp(customerId, requestDto));
     }
 
     // 2. Wallet debit API
     @PostMapping("/debit")
-    public ResponseEntity<WalletTransactionResponseDto> debit( @PathVariable Long customerId,@Valid @RequestBody WalletDebitRequestDto requestDto) {
+    public ResponseEntity<WalletTransactionResponseDto> debit( @PathVariable @Positive Long customerId,@Valid @RequestBody WalletDebitRequestDto requestDto) {
 
         return ResponseEntity.ok(
                 walletTransactionService.debit(customerId, requestDto));
@@ -44,7 +45,7 @@ public class WalletTransactionController {
     // 3. Wallet refund API
     @PostMapping("/refund")
     public ResponseEntity<WalletTransactionResponseDto> refund(
-            @PathVariable Long customerId,
+            @PathVariable @Positive  Long customerId,
             @Valid @RequestBody WalletRefundRequestDto requestDto) {
 
         return ResponseEntity.ok(
@@ -54,7 +55,7 @@ public class WalletTransactionController {
     // 4. Get wallet transaction history
     @GetMapping("/transactions")
     public ResponseEntity<List<WalletTransactionResponseDto>> getTransactions(
-            @PathVariable Long customerId) {
+            @PathVariable @Positive Long customerId) {
 
         return ResponseEntity.ok(
                 walletTransactionService.getTransactions(customerId));
